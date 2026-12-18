@@ -1,0 +1,15 @@
+{
+  // Sitio estático de xomacito.com (Cloudflare Workers con assets).
+  "name": "xomacito-web",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./public",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "routes": [
+    { "pattern": "xomacito.com/*", "zone_name": "xomacito.com" },
+    { "pattern": "www.xomacito.com/*", "zone_name": "xomacito.com" }
+  ],
+  "workers_dev": true
+}

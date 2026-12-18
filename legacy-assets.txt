@@ -1,0 +1,15 @@
+/xomacito-logo.png
+/icon.png
+/og-xomacito-1-1.png
+/gallery/descarga.png
+/strike.gif
+/maog.png
+/team/playera.png
+/projects/persona5.png
+/downloads/SignalPlugin-0.1-Windows-x64.zip
+/robots.txt
+/assets/index-BijawRK9.css
+/assets/fonts.css
+/assets/site.js
+/assets/geist-mono.woff2
+/assets/manrope.woff2

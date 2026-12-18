@@ -1,0 +1,33 @@
+name: Copiar archivos del sitio anterior
+# Trae a public/ las imágenes y descargas que el sitio anterior ya servía, para que
+# sus enlaces sigan funcionando con el diseño nuevo.
+on:
+  push:
+    branches: [web]
+    paths: [legacy-assets.txt, .github/workflows/mirror-legacy.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Descargar
+        run: |
+          set -e
+          while read -r path; do
+            [ -z "$path" ] && continue
+            dest="public${path}"
+            if [ -f "$dest" ]; then echo "ya está: $path"; continue; fi
+            mkdir -p "$(dirname "$dest")"
+            curl -fsSL --retry 3 "https://xomacito.com${path}" -o "$dest"
+            echo "copiado: $path ($(stat -c%s "$dest") bytes)"
+          done < legacy-assets.txt
+      - name: Guardar
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add public
+          git diff --cached --quiet || git commit -m "Copiar archivos del sitio anterior"
+          git push
