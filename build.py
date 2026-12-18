@@ -18,7 +18,7 @@ WIN_URL = f"https://github.com/Strike2911/Xomacito/releases/download/{WIN_TAG}/X
 MAC_VER = "1.2.9"
 MAC_URL = "https://github.com/Strike2911/Xomacito/releases/download/v4.0.28/Xomacito-1.2.9-arm64.dmg"
 REPO = "https://github.com/Strike2911/Xomacito"
-V = "20261217"
+V = "20261217b"
 
 ARROW = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
 DOWN = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v13M6 11l6 6 6-6M5 21h14"/></svg>'
