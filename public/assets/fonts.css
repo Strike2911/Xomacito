@@ -1,0 +1,21 @@
+@font-face {
+  font-family: Manrope;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("/assets/manrope.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Geist Mono";
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/assets/geist-mono.woff2") format("woff2");
+}
+body {
+  --font-manrope: Manrope, sans-serif;
+  --font-geist-mono: "Geist Mono", monospace;
+}
+.platform-download .light-update-link {
+  margin-top: 4px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
