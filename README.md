@@ -8,3 +8,5 @@ Sitio estático de Xomacito, servido por el Worker `xomacito-web` de Cloudflare.
 - El botón de Windows se actualiza solo con la última versión publicada en GitHub Releases.
 
 Despliegue: Cloudflare Workers Builds publica cada push a la rama `web` (`npx wrangler deploy`).
+
+Conectado a Cloudflare Workers Builds el 2026-12-17.
