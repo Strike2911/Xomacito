@@ -9,6 +9,7 @@
 
 **Descargas**
 - Motor yt-dlp 2026.12.12 (+ EJS 0.9.0): arregla el error «This video is not available» en YouTube y Shorts.
+- Arreglado: TikTok e Instagram a veces entregan el video unos píxeles más pequeño que lo anunciado (p. ej. 472×848 en vez de 480×862) y Xomacito daba la descarga por fallida. Ahora se aceptan esas diferencias mínimas; una bajada real de calidad se sigue rechazando.
 
 **Otros**
 - Arreglo de letras que se veían con signos raros.

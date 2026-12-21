@@ -9,6 +9,8 @@ on:
       - patches/1.4.8/**
       - installer/Xomacito-1.4.8.iss
       - scripts/patch_frozen_version.py
+      - scripts/patch_frozen_module.py
+      - src/core/video_quality.py
       - .github/workflows/build-update-1-4-8.yml
   workflow_dispatch:
 permissions:
@@ -80,6 +82,10 @@ jobs:
           }
           Get-ChildItem $env:STAGE -Recurse -Include *.qmlc,*.qmlc.aotstats | Remove-Item -Force
           python scripts/patch_frozen_version.py "$env:STAGE\Xomacito.exe" --from-public 1.4.7 --to-public 1.4.8 --from-internal 4.0.47 --to-internal 4.0.48 --expect-sha256 $env:BASE_EXE_SHA256
+          if ($LASTEXITCODE -ne 0) { throw 'No se pudo cambiar la versión del exe' }
+          # módulos de Python corregidos respecto a la 1.4.7
+          python scripts/patch_frozen_module.py "$env:STAGE\Xomacito.exe" src.core.video_quality
+          if ($LASTEXITCODE -ne 0) { throw 'No se pudo actualizar los módulos del exe' }
 
       - name: Prueba de arranque
         shell: pwsh

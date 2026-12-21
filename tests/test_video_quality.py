@@ -65,3 +65,19 @@ def test_playlist_quality_filters_preserve_landscape_and_portrait(width, height,
             return list(selector(dict(formats=formats, has_merged_format=False, incomplete_formats=False)))
         assert select([audio, low, desired])[0]["requested_formats"][0]["format_id"] == "desired"
         assert select([audio, low]) == []
+
+
+def test_tiktok_slightly_smaller_file_is_accepted():
+    from src.core.video_quality import validate_download_resolution
+    selected = {"width": 480, "height": 862, "fps": 30}
+    info = {"streams": [{"codec_type": "video", "width": 472, "height": 848, "avg_frame_rate": "30/1"}]}
+    validate_download_resolution(info, selected)  # no debe lanzar
+
+
+def test_real_downgrade_is_still_rejected():
+    import pytest
+    from src.core.video_quality import validate_download_resolution
+    selected = {"width": 1080, "height": 1920, "fps": 30}
+    info = {"streams": [{"codec_type": "video", "width": 720, "height": 1280, "avg_frame_rate": "30/1"}]}
+    with pytest.raises(RuntimeError):
+        validate_download_resolution(info, selected)

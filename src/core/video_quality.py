@@ -41,6 +41,13 @@ def prefer_equivalent_editor_stream(best, formats):
     return max(equivalents, key=lambda fmt: float(fmt.get("tbr") or 0), default=best)
 
 
+# Algunas plataformas (TikTok, Instagram) anuncian unas medidas y entregan el mismo
+# archivo unos píxeles más pequeño (p. ej. 480×862 anunciado, 472×848 real). Solo se
+# rechaza un archivo claramente inferior: el siguiente escalón de calidad siempre es
+# al menos un 25 % más pequeño, así que un margen del 6 % no deja pasar bajadas reales.
+RESOLUTION_TOLERANCE = 0.94
+
+
 def validate_download_resolution(info, selected):
     expected = sorted(video_dimensions(selected))
     expected_fps = float(selected.get("fps") or (selected.get("raw") or {}).get("fps") or 0)
@@ -50,7 +57,7 @@ def validate_download_resolution(info, selected):
                and not (s.get("disposition") or {}).get("attached_pic")]
     stream = max(streams, key=video_quality_key, default={})
     actual = sorted(video_dimensions(stream))
-    if any(wanted and got < wanted for got, wanted in zip(actual, expected)):
+    if any(wanted and got < wanted * RESOLUTION_TOLERANCE for got, wanted in zip(actual, expected)):
         raise RuntimeError(
             f"El archivo recibido tiene {actual[0]}×{actual[1]}, inferior a la resolución "
             f"seleccionada ({expected[0]}×{expected[1]}). No se dará por completada la descarga. "
