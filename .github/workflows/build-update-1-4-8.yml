@@ -24,6 +24,7 @@ jobs:
     timeout-minutes: 60
     env:
       GH_TOKEN: ${{ github.token }}
+      PYTHONIOENCODING: utf-8
       BASE_TAG: v4.0.47
       BASE_ASSET: Xomacito-1.4.7-Setup.exe
       BASE_EXE_SHA256: 8e573139cc8eae068b83d0555c56fa07e25f5fde1aae731fa329a0d73a66214b

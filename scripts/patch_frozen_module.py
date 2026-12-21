@@ -99,7 +99,7 @@ def main() -> int:
         payload = zlib.compress(marshal.dumps(code), 9)
         toc[index[name]] = (name, (typecode, len(blob), len(payload)))
         blob += payload
-        print(f"{name}: {old_len} → {len(payload)} bytes ({code.co_filename})")
+        print(f"{name}: {old_len} -> {len(payload)} bytes ({code.co_filename})")
     new_toc_off = len(blob)
     blob += marshal.dumps(toc)
     blob[8:12] = struct.pack("!i", new_toc_off)
