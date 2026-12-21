@@ -181,7 +181,7 @@ def index() -> str:
         <li><b>01</b><span>Estética Aurora: negro limpio, pestañas tipo píldora y cambios de página con desenfoque de movimiento.</span></li>
         <li><b>02</b><span>Los temas toman los colores de tu imagen de fondo. Cada tema usa su propia paleta.</span></li>
         <li><b>03</b><span>Motor de descargas 2026.12: arregla «This video is not available» en YouTube y Shorts.</span></li>
-        <li><b>04</b><span>Letras más nítidas y apartado de temas rediseñado con vista previa.</span></li>
+        <li><b>04</b><span>TikTok e Instagram ya no fallan por diferencias mínimas de resolución.</span></li>
       </ul>
       <div class="cta" style="justify-content:flex-start;margin-top:30px">
         <a class="btn btn-glass" href="/actualizaciones/xomacito-1-4-8">Ver todos los cambios <span class="arrow">{ARROW}</span></a>
@@ -241,6 +241,7 @@ RELEASES = [
             "<strong>Cada tema con su paleta.</strong> Se acabó el degradado aleatorio: el fondo de cada tema usa sus propios colores.",
             "<strong>Apartado de temas rediseñado.</strong> Tarjetas con vista previa de cada tema y selector Oscuro / Claro / Sistema.",
             "<strong>Motor de descargas 2026.12.</strong> yt-dlp 2026.12.12 con EJS 0.9.0: arregla el error «This video is not available» en YouTube y Shorts.",
+            "<strong>TikTok e Instagram sin falsos errores.</strong> A veces entregan el video unos píxeles más pequeño de lo anunciado (472×848 en vez de 480×862) y Xomacito daba la descarga por fallida. Ahora acepta esas diferencias mínimas y sigue rechazando una bajada real de calidad.",
             "<strong>Texto más nítido.</strong> Se corrigieron letras que se veían con signos raros en algunos equipos.",
             "<strong>LOVE</strong> deja de vivir dentro de Xomacito y continúa como un juego aparte.",
         ],
